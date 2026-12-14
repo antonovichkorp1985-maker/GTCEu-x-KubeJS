@@ -1,0 +1,14 @@
+# KubeJS cache
+.kubejs/
+
+# Minecraft runtime
+*.log
+crash-reports/
+*.db
+
+# Local config
+*.toml
+
+# IDE
+.idea/
+.vscode/
