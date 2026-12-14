@@ -1,6 +1,3 @@
-# Build output
-*.class
-
 # IDE
 .idea/
 .vscode/
