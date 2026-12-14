@@ -1,7 +1,9 @@
 # GTCEu x KubeJS Bridge
 
-## Description
-Bridges GTCEu 7.0.2 (1.21.1) to KubeJS 2101.7.2+: reroutes the single KJSCallWrapper.recipeEventHasListeners() call to the relocated KubeJS class via a mixin + reflection (works with old and new KubeJS layouts). Fixes GregTech-Modern issue #4113 until an official 1.21.1 release ships it.
+Bridges GTCEu 7.0.2 (Minecraft 1.21.1) to KubeJS 2101.7.2+: reroutes the single KJSCallWrapper.recipeEventHasListeners() call to the relocated KubeJS class via a mixin + reflection (works with old and new KubeJS layouts). Fixes GregTech-Modern issue #4113 until an official 1.21.1 release ships it.
+
+## Author
+ChemistryCat (https://github.com/antonovichkorp1985-maker)
 
 ## License
 MIT
@@ -9,30 +11,26 @@ MIT
 ## Repository Structure
 - `LICENSE` — MIT License
 - `README.md` — this file
-- `src/main/resources/kubejs/init/init.js` — KubeJS init script (quest book on spawn)
-- `src/main/resources/kubejs/scripts/chemmod_quests.js` — quest scripts by ChemMod phase
-- `src/main/resources/kubejs/scripts/data/chemmod/recipes.js` — custom ChemMod recipes
-- `mcfunction/events/player_spawn.mcfunction` — player spawn mcfunction events
-- `.gitignore` — ignored files
+- `gtbridge.mixins.json` — Mixin configuration
+- `META-INF/MANIFEST.MF` — Manifest
+- `META-INF/neoforge.mods.toml` — Mod metadata (modId: gtbridge, version: 1.0.0)
+- `dev/leetech/gtbridge/GTBridge.class`
+- `dev/leetech/gtbridge/GTKubeJSCompat.class`
+- `dev/leetech/gtbridge/mixin/KJSCallWrapperMixin.class`
 
-## Quest System (ChemMod progression)
-Physical → Digital → AR using FTB Quests:
-- M0-M2: Physical quest book
-- M3-M5: Digital quests on device
-- M6+: AR overlays
+## What this does
 
-## ChemMod Progression (M0-M8)
-- **M0**: CLI core, 5 reactions (autobus)
-- **M1**: Data-defined rules
-- **M2**: 10 tanks + data component + RU/EN
-- **M3**: First reactor (acetic acid, 1 Hz)
-- **M4**: WorldGasField (diffusion, buoyancy, reactions in cell), O2 < 19.5% warning
-- **M5**: Sidecard/bridges (Go sandbox, KubeJS hooks, Mekanism/GT bridges)
-- **M6**: Radiation (nuclides, dosimeter, ranges)
-- **M7**: Sensors, telemetry, molecule designer
-- **M8+**: World layers
+GTCEu 7.0.2 calls KubeJS recipe event listeners through a class that was moved/renamed in newer KubeJS builds. This mod patches that call with a mixin so GTCEu recipes work correctly with KubeJS 2101.7.2+ without crashing with `NoClassDefFoundError: .../kubejs/bindings/event/ServerEvents`.
 
-## Integration
-- Aeronautics Plus via read-only API
-- JEI/EMI integration for quest display
-- Energy: Forge Energy (FE) via Create: Power Grid
+## Requirements
+
+- Minecraft 1.21.1
+- NeoForge 21.1+
+- GTCEu 7.0.2+
+- KubeJS 2101.7.2+
+
+## Release
+
+v1.0.0: https://github.com/antonovichkorp1985-maker/GTCEu-x-KubeJS/releases/tag/v1.0.0
+
+Download `gtbridge-1.0.0.jar` from the Releases page.
