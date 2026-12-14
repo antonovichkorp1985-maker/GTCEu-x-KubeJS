@@ -1,14 +1,10 @@
-# KubeJS cache
-.kubejs/
-
-# Minecraft runtime
-*.log
-crash-reports/
-*.db
-
-# Local config
-*.toml
+# Build output
+*.class
 
 # IDE
 .idea/
 .vscode/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.leetech.gtbridge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "KJSCallWrapperMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "[2,)"
+license = "MIT"
+
+[[mods]]
+modId = "gtbridge"
+version = "1.0.0"
+displayName = "GTCEu x KubeJS Bridge"
+authors = "LEEEONIDys"
+description = '''
+Bridges GTCEu 7.0.2 (1.21.1) to KubeJS 2101.7.2+: reroutes the single
+KJSCallWrapper.recipeEventHasListeners() call to the relocated KubeJS class
+via a mixin + reflection (works with old and new KubeJS layouts).
+Fixes GregTech-Modern issue #4113 until an official 1.21.1 release ships it.
+Мост GTCEu 7.0.2 к свежему KubeJS: краш создания мира «NoClassDefFoundError:
+.../kubejs/bindings/event/ServerEvents» больше не возникает.
+'''
+
+[[mixins]]
+config = "gtbridge.mixins.json"
+
+[[dependencies.gtbridge]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gtbridge]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gtbridge]]
+modId = "gtceu"
+type = "required"
+versionRange = "[7.0.2,)"
+ordering = "AFTER"
+side = "BOTH"
