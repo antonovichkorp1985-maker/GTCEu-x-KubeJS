@@ -1,13 +1,25 @@
-# GTCEu x KubeJS
+# GTCEu x KubeJS Bridge
 
 ## Description
-GTCEu x KubeJS mod integration featuring ChemMod progression (M0-M8), quest system from physical to AR, and custom recipes.
+Bridges GTCEu 7.0.2 (1.21.1) to KubeJS 2101.7.2+: reroutes the single KJSCallWrapper.recipeEventHasListeners() call to the relocated KubeJS class via a mixin + reflection (works with old and new KubeJS layouts). Fixes GregTech-Modern issue #4113 until an official 1.21.1 release ships it.
 
-## Installation
-1. Install Minecraft 1.21.1 with NeoForge
-2. Install GTCEu and KubeJS mods
-3. Install ChemMod dependency
-4. Run the game once to generate config files
+## License
+MIT
+
+## Repository Structure
+- `LICENSE` — MIT License
+- `README.md` — this file
+- `src/main/resources/kubejs/init/init.js` — KubeJS init script (quest book on spawn)
+- `src/main/resources/kubejs/scripts/chemmod_quests.js` — quest scripts by ChemMod phase
+- `src/main/resources/kubejs/scripts/data/chemmod/recipes.js` — custom ChemMod recipes
+- `mcfunction/events/player_spawn.mcfunction` — player spawn mcfunction events
+- `.gitignore` — ignored files
+
+## Quest System (ChemMod progression)
+Physical → Digital → AR using FTB Quests:
+- M0-M2: Physical quest book
+- M3-M5: Digital quests on device
+- M6+: AR overlays
 
 ## ChemMod Progression (M0-M8)
 - **M0**: CLI core, 5 reactions (autobus)
@@ -20,16 +32,7 @@ GTCEu x KubeJS mod integration featuring ChemMod progression (M0-M8), quest syst
 - **M7**: Sensors, telemetry, molecule designer
 - **M8+**: World layers
 
-## Quest System
-Physical → Digital → AR progression using FTB Quests:
-- M0-M2: Physical quest book
-- M3-M5: Digital quests on device
-- M6+: AR overlays
-
 ## Integration
 - Aeronautics Plus via read-only API
 - JEI/EMI integration for quest display
 - Energy: Forge Energy (FE) via Create: Power Grid
-
-## License
-MIT
