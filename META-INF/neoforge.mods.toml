@@ -4,16 +4,14 @@ license = "MIT"
 
 [[mods]]
 modId = "gtbridge"
-version = "1.0.0"
+version = "1.1.0"
 displayName = "GTCEu x KubeJS Bridge"
-authors = "LEEEONIDys"
+authors = "ChemistryCat"
 description = '''
-Bridges GTCEu 7.0.2 (1.21.1) to KubeJS 2101.7.2+: reroutes the single
-KJSCallWrapper.recipeEventHasListeners() call to the relocated KubeJS class
-via a mixin + reflection (works with old and new KubeJS layouts).
-Fixes GregTech-Modern issue #4113 until an official 1.21.1 release ships it.
-Мост GTCEu 7.0.2 к свежему KubeJS: краш создания мира «NoClassDefFoundError:
-.../kubejs/bindings/event/ServerEvents» больше не возникает.
+Bridges GTCEu 7.0.2 (1.21.1) to KubeJS 2101.7.2+:
+1. Reroutes KJSCallWrapper.recipeEventHasListeners() to the relocated ServerEvents class.
+2. Guards GTKubeJSPlugin recipe factory/schema registration against the KubeJS 7.2-build.381+
+   RecipeComponentType ABI break (NoSuchFieldError: SizedIngredientComponent.NESTED).
 '''
 
 [[mixins]]
